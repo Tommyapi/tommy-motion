@@ -1,0 +1,189 @@
+/*
+  tommy-motion UI kit: copy-paste CSS for the common interface patterns.
+  Needs tokens/tokens.css loaded first. No JS required except where noted.
+  Every pattern degrades under prefers-reduced-motion (see the end of the file).
+*/
+
+/* ---------- Button press ---------- */
+.tm-button {
+  transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-hover-out) ease;
+}
+.tm-button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .tm-button:hover { transition-duration: var(--duration-press), var(--duration-hover-in); }
+}
+
+/* ---------- Tooltip (show with [data-open]) ---------- */
+.tm-tooltip {
+  opacity: 0;
+  transform: scale(0.98);
+  transform-origin: var(--tm-origin, bottom center); /* set to the side facing the trigger */
+  transition: opacity var(--duration-tooltip-out) ease, transform var(--duration-tooltip-out) ease;
+  pointer-events: none;
+}
+.tm-tooltip[data-open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--duration-tooltip-in);
+  transition-delay: 80ms;
+}
+/* when one tooltip is already open, the next shows instantly */
+.tm-tooltip-group[data-warm] .tm-tooltip[data-open] { transition: none; }
+
+/* ---------- Dropdown / popover (native popover attribute) ---------- */
+.tm-popover {
+  transform-origin: var(--tm-origin, top left);
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-dropdown-close) var(--ease-out),
+    transform var(--duration-dropdown-close) var(--ease-out),
+    overlay var(--duration-dropdown-close) allow-discrete,
+    display var(--duration-dropdown-close) allow-discrete;
+}
+.tm-popover:popover-open {
+  transition-duration: var(--duration-dropdown-open);
+}
+@starting-style {
+  .tm-popover:popover-open { opacity: 0; transform: scale(0.97); }
+}
+.tm-popover:not(:popover-open) { opacity: 0; transform: scale(0.99); }
+
+/* ---------- Modal (native <dialog>) ---------- */
+.tm-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-modal-close) var(--ease-out),
+    transform var(--duration-modal-close) var(--ease-out),
+    overlay var(--duration-modal-close) allow-discrete,
+    display var(--duration-modal-close) allow-discrete;
+}
+.tm-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--duration-modal-open);
+}
+@starting-style {
+  .tm-dialog[open] { opacity: 0; transform: scale(0.96); }
+}
+.tm-dialog::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition: background-color var(--duration-modal-close) ease, overlay var(--duration-modal-close) allow-discrete, display var(--duration-modal-close) allow-discrete;
+}
+.tm-dialog[open]::backdrop { background: rgb(0 0 0 / 0.4); transition-duration: var(--duration-modal-open); }
+@starting-style {
+  .tm-dialog[open]::backdrop { background: rgb(0 0 0 / 0); }
+}
+
+/* ---------- Drawer / sheet (bottom edge) ---------- */
+.tm-drawer {
+  transform: translateY(100%);
+  transition: transform var(--duration-drawer) var(--ease-drawer);
+}
+.tm-drawer[data-open] { transform: none; }
+/* while the finger is down the drawer follows it 1:1 (set --drag-y from JS) */
+.tm-drawer[data-dragging] { transition: none; transform: translateY(var(--drag-y, 0px)); }
+
+/* ---------- Toast (enter from the bottom, leave the same way) ---------- */
+.tm-toast {
+  transition:
+    opacity var(--duration-toast-close) var(--ease-out),
+    transform var(--duration-toast-close) var(--ease-out);
+}
+.tm-toast[data-state="enter"] {
+  transition-duration: var(--duration-toast-open);
+}
+@starting-style {
+  .tm-toast[data-state="enter"] { opacity: 0; transform: translateY(16px) scale(0.97); }
+}
+.tm-toast[data-state="leave"] { opacity: 0; transform: translateY(16px); }
+
+/* ---------- Tabs indicator (move one element, crossfade the content) ---------- */
+.tm-tabs { position: relative; }
+.tm-tabs-indicator {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  /* 1px wide and scaled, so width changes stay on the compositor.
+     JS sets --tab-x (px) and --tab-w (unitless px) from the active tab's offsetLeft/offsetWidth. */
+  width: 1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: translateX(var(--tab-x, 0px)) scaleX(var(--tab-w, 80));
+  transition: transform var(--duration-tabs) var(--ease-out-smooth);
+}
+.tm-tab-panel { animation: tm-fade var(--duration-base) ease both; }
+
+/* ---------- Accordion (grid rows trick, works in every engine) ---------- */
+.tm-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-accordion) var(--ease-out-smooth);
+}
+.tm-accordion[data-open] { grid-template-rows: 1fr; }
+.tm-accordion > * { overflow: hidden; min-height: 0; }
+.tm-chevron { transition: transform var(--duration-accordion) var(--ease-out-smooth); }
+[data-open] > .tm-chevron, .tm-chevron[data-open] { transform: rotate(180deg); }
+
+/* ---------- List: new item, removed item ---------- */
+.tm-list-item { animation: tm-rise var(--duration-dropdown-open) var(--ease-out) both; }
+.tm-list-item[data-leaving] { animation: tm-fade-out var(--duration-fast) var(--ease-out) both; }
+/* stagger only the first few items; sibling-index() where supported */
+.tm-stagger > * { animation-delay: calc(min(var(--i, 0), 5) * var(--duration-stagger)); }
+@supports (animation-delay: calc(sibling-index() * 1ms)) {
+  .tm-stagger > * { animation-delay: calc(min(sibling-index() - 1, 5) * var(--duration-stagger)); }
+}
+
+/* ---------- Toggle switch ---------- */
+.tm-switch-thumb { transition: transform var(--spring-bouncy-duration) var(--spring-bouncy); }
+.tm-switch[aria-checked="true"] .tm-switch-thumb { transform: translateX(var(--switch-travel, 16px)); }
+
+/* ---------- Spring easing on anything (CSS linear() baked from a spring) ---------- */
+.tm-spring { transition: transform var(--spring-default-duration) var(--spring-default); }
+
+/* ---------- Skeleton to content ---------- */
+.tm-skeleton { background: linear-gradient(90deg, #0000 0%, #ffffff14 50%, #0000 100%) 0 0 / 200% 100%; animation: tm-sweep 1600ms linear infinite; }
+.tm-reveal { animation: tm-fade var(--duration-panel-open) var(--ease-in-out) both; }
+
+/* ---------- Error shake (short, no overshoot) ---------- */
+.tm-shake { animation: tm-shake 300ms var(--ease-out); }
+
+/* ---------- Scroll reveal (marketing pages only, plays with the scroll) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-scroll-reveal {
+      animation: tm-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes tm-fade { from { opacity: 0; } }
+@keyframes tm-fade-out { to { opacity: 0; } }
+@keyframes tm-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tm-sweep { to { background-position: -200% 0; } }
+@keyframes tm-shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+/* ---------- Reduced motion: keep the feedback, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tm-button:active { transform: none; opacity: 0.85; }
+  .tm-popover, .tm-dialog, .tm-tooltip, .tm-toast,
+  .tm-popover:not(:popover-open), .tm-toast[data-state="leave"] { transform: none; }
+  @starting-style {
+    .tm-popover:popover-open, .tm-dialog[open], .tm-toast[data-state="enter"] { transform: none; }
+  }
+  .tm-drawer { transition: transform 0ms, opacity var(--duration-fast) ease; }
+  .tm-list-item, .tm-reveal, .tm-tab-panel { animation-name: tm-fade; animation-delay: 0ms; }
+  .tm-stagger > * { animation-delay: 0ms; }
+  .tm-shake { animation: none; outline: 2px solid currentColor; }
+  .tm-skeleton { animation: none; }
+  .tm-switch-thumb, .tm-spring { transition-timing-function: ease-out; }
+}

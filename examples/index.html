@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tommy-motion UI kit</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="ui-kit.css">
+<style>
+  :root { color-scheme: dark; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; background: #0e0f11; color: #e8e8ea; }
+  body { max-width: 880px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { color: #9a9ca3; margin: 0 0 32px; }
+  section { border-top: 1px solid #24262b; padding: 20px 0; display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: start; }
+  h2 { font-size: 13px; font-weight: 600; color: #9a9ca3; margin: 6px 0 0; }
+  button, .tm-button { font: inherit; color: inherit; background: #1d1f24; border: 1px solid #30333a; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .tm-button:hover { background: #262930; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: relative; }
+  .tm-tooltip { position: absolute; bottom: calc(100% + 8px); left: 0; background: #e8e8ea; color: #111; font-size: 12px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .tm-popover { margin: 0; inset: auto; position: fixed; top: 0; left: 0; background: #1d1f24; border: 1px solid #30333a; border-radius: 10px; padding: 6px; color: inherit; }
+  .tm-popover button { display: block; width: 100%; text-align: left; border: 0; background: none; }
+  .tm-dialog { border: 1px solid #30333a; border-radius: 14px; background: #16181c; color: inherit; padding: 24px; max-width: 360px; }
+  .tm-drawer { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; background: #16181c; border-top: 1px solid #30333a; border-radius: 16px 16px 0 0; padding: 24px; }
+  .toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 8px; }
+  .tm-toast { background: #e8e8ea; color: #111; padding: 10px 14px; border-radius: 10px; }
+  .tm-tabs { display: flex; gap: 4px; border-bottom: 1px solid #24262b; }
+  .tm-tabs button { border: 0; background: none; padding: 8px 12px; }
+  .tm-tabs-indicator { background: #e8e8ea; }
+  .tm-accordion { background: #16181c; border-radius: 8px; }
+  .tm-accordion > div > p { margin: 0; padding: 12px; }
+  ul.tm-stagger { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  ul.tm-stagger li { background: #16181c; border-radius: 8px; padding: 8px 12px; }
+  .tm-switch { width: 40px; height: 24px; border-radius: 99px; padding: 2px; background: #30333a; border: 0; }
+  .tm-switch[aria-checked="true"] { background: #4a7cff; }
+  .tm-switch-thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  input.field { font: inherit; color: inherit; background: #16181c; border: 1px solid #30333a; border-radius: 8px; padding: 8px 10px; }
+  .spring-box { width: 48px; height: 48px; border-radius: 10px; background: #4a7cff; }
+  .spring-box.moved { transform: translateX(240px); }
+  .spring-box.bouncy { transition: transform var(--spring-bouncy-duration) var(--spring-bouncy); }
+</style>
+</head>
+<body>
+<h1>tommy-motion UI kit</h1>
+<p class="lead">Every pattern here is plain CSS from <code>ui-kit.css</code> on top of <code>tokens.css</code>. Turn on "reduce motion" in your OS to see the fallback.</p>
+
+<section><h2>Button press</h2><div class="row"><button class="tm-button">Press me</button></div></section>
+
+<section><h2>Tooltip</h2>
+  <div class="row"><button id="tipBtn">Hover or focus</button><span class="tm-tooltip" id="tip" role="tooltip">Shows after 80 ms, hides in 50 ms</span></div>
+</section>
+
+<section><h2>Popover</h2>
+  <div class="row"><button id="popBtn" popovertarget="pop">Open menu</button>
+  <div class="tm-popover" id="pop" popover><button>Rename</button><button>Duplicate</button><button>Delete</button></div></div>
+</section>
+
+<section><h2>Modal</h2>
+  <div class="row"><button onclick="dlg.showModal()">Open dialog</button></div>
+  <dialog class="tm-dialog" id="dlg"><p>Scale from 0.96, 250 ms in, 150 ms out.</p><button onclick="dlg.close()">Close</button></dialog>
+</section>
+
+<section><h2>Drawer</h2>
+  <div class="row"><button onclick="drawer.toggleAttribute('data-open')">Toggle drawer</button></div>
+</section>
+
+<section><h2>Toast</h2><div class="row"><button id="toastBtn">Show toast</button></div></section>
+
+<section><h2>Tabs</h2>
+  <div>
+    <div class="tm-tabs" id="tabs"><button>Overview</button><button>Activity</button><button>Settings</button><span class="tm-tabs-indicator"></span></div>
+    <div class="tm-tab-panel" id="panel" style="padding:12px 0">Overview content</div>
+  </div>
+</section>
+
+<section><h2>Accordion</h2>
+  <div><button onclick="acc.toggleAttribute('data-open')">Toggle details</button>
+  <div class="tm-accordion" id="acc" style="margin-top:8px"><div><p>Height animates through grid-template-rows, so it works in every engine.</p></div></div></div>
+</section>
+
+<section><h2>List</h2>
+  <div><button id="addBtn">Add item</button><ul class="tm-stagger" id="list" style="margin-top:8px"><li class="tm-list-item">First</li><li class="tm-list-item">Second</li><li class="tm-list-item">Third</li></ul></div>
+</section>
+
+<section><h2>Switch</h2><div class="row"><button class="tm-switch" role="switch" aria-checked="false" id="sw" aria-label="Toggle"><span class="tm-switch-thumb"></span></button></div></section>
+
+<section><h2>Spring as CSS</h2>
+  <div><div class="row"><button id="springBtn">Move</button></div><div class="spring-box bouncy" id="box" style="margin-top:12px"></div></div>
+</section>
+
+<section><h2>Error shake</h2><div class="row"><input class="field" id="field" placeholder="Type and submit"><button id="shakeBtn">Submit</button></div></section>
+
+<div class="tm-drawer" id="drawer"><p>Edge drawer: 500 ms on the iOS-style curve.</p><button onclick="drawer.removeAttribute('data-open')">Close</button></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  // tooltip
+  const tip = $('tip'), tipBtn = $('tipBtn');
+  for (const ev of ['mouseenter', 'focus']) tipBtn.addEventListener(ev, () => tip.setAttribute('data-open', ''));
+  for (const ev of ['mouseleave', 'blur']) tipBtn.addEventListener(ev, () => tip.removeAttribute('data-open'));
+  // popover: place under its button, scale from that corner
+  const pop = $('pop');
+  pop.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return;
+    const r = $('popBtn').getBoundingClientRect();
+    pop.style.translate = `${r.left}px ${r.bottom + 6}px`;
+  });
+  // toast
+  $('toastBtn').onclick = () => {
+    const t = document.createElement('div');
+    t.className = 'tm-toast'; t.dataset.state = 'enter'; t.textContent = 'Saved';
+    $('toasts').append(t);
+    setTimeout(() => { t.dataset.state = 'leave'; setTimeout(() => t.remove(), 300); }, 2200);
+  };
+  // tabs
+  const tabs = $('tabs'), ind = tabs.querySelector('.tm-tabs-indicator');
+  const select = (b) => {
+    ind.style.setProperty('--tab-x', b.offsetLeft + 'px');
+    ind.style.setProperty('--tab-w', b.offsetWidth);
+    const p = $('panel'); p.textContent = b.textContent + ' content';
+    p.style.animation = 'none'; p.offsetWidth; p.style.animation = '';
+  };
+  tabs.querySelectorAll('button').forEach((b) => b.onclick = () => select(b));
+  select(tabs.querySelector('button'));
+  // list
+  let n = 3;
+  $('addBtn').onclick = () => { const li = document.createElement('li'); li.className = 'tm-list-item'; li.textContent = `Item ${++n}`; $('list').append(li); };
+  // switch
+  $('sw').onclick = (e) => { const s = e.currentTarget; s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true'); };
+  // spring
+  $('springBtn').onclick = () => $('box').classList.toggle('moved');
+  // shake
+  $('shakeBtn').onclick = () => { const f = $('field'); f.classList.remove('tm-shake'); f.offsetWidth; f.classList.add('tm-shake'); };
+</script>
+</body>
+</html>

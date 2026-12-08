@@ -1,0 +1,529 @@
+{
+  "checked": "2026-12-08",
+  "note": "Full reference: every value with its source. Curated subset lives in tokens.json.",
+  "duration": {
+    "instant": 0,
+    "micro": 80,
+    "press": 120,
+    "hover_in": 100,
+    "hover_out": 160,
+    "tooltip_in": 150,
+    "tooltip_out": 50,
+    "fast": 150,
+    "base": 200,
+    "dropdown_open": 250,
+    "dropdown_close": 150,
+    "modal_open": 250,
+    "modal_close": 150,
+    "toast_open": 350,
+    "toast_close": 250,
+    "panel_open": 400,
+    "panel_close": 350,
+    "drawer_ios": 500,
+    "drawer_small": 200,
+    "tabs_indicator": 250,
+    "accordion": 250,
+    "toggle": 350,
+    "page_slide": 250,
+    "icon_swap": 250,
+    "text_swap": 150,
+    "crossfade": 200,
+    "skeleton_reveal": 400,
+    "success_check": 500,
+    "error_shake_segment": 80,
+    "hold_confirm": 2000,
+    "release_snap": 200,
+    "stagger_step_product": 50,
+    "stagger_step_min": 30,
+    "stagger_step_max": 80,
+    "stagger_total_product_max": 300,
+    "stagger_step_marketing": 120,
+    "page_transition": 450,
+    "hero_reveal": 800,
+    "reduced_motion_fade": 150
+  },
+  "durationScales": {
+    "carbon": {
+      "fast-01": 70,
+      "fast-02": 110,
+      "moderate-01": 150,
+      "moderate-02": 240,
+      "slow-01": 400,
+      "slow-02": 700,
+      "_source": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)"
+    },
+    "fluent2": {
+      "ultraFast": 50,
+      "faster": 100,
+      "fast": 150,
+      "normal": 200,
+      "gentle": 250,
+      "slow": 300,
+      "slower": 400,
+      "ultraSlow": 500,
+      "_source": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT)"
+    },
+    "material3": {
+      "short1": 50,
+      "short2": 100,
+      "short3": 150,
+      "short4": 200,
+      "medium1": 250,
+      "medium2": 300,
+      "medium3": 350,
+      "medium4": 400,
+      "long1": 450,
+      "long2": 500,
+      "long3": 550,
+      "long4": 600,
+      "extraLong1": 700,
+      "extraLong2": 800,
+      "extraLong3": 900,
+      "extraLong4": 1000,
+      "_source": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)"
+    },
+    "transitions_dev": {
+      "stagger": 40,
+      "micro": 80,
+      "quick": 150,
+      "fast": 250,
+      "medium": 350,
+      "slow": 400,
+      "very-slow": 500,
+      "_source": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json)"
+    }
+  },
+  "easing": {
+    "emil_out": [
+      0.23,
+      1,
+      0.32,
+      1
+    ],
+    "emil_in_out": [
+      0.77,
+      0,
+      0.175,
+      1
+    ],
+    "emil_drawer": [
+      0.32,
+      0.72,
+      0,
+      1
+    ],
+    "emil_drawer_small": [
+      0.165,
+      0.84,
+      0.44,
+      1
+    ],
+    "smooth_out": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "m3_standard": [
+      0.2,
+      0,
+      0,
+      1
+    ],
+    "m3_standard_accelerate": [
+      0.3,
+      0,
+      1,
+      1
+    ],
+    "m3_standard_decelerate": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "m3_emphasized_accelerate": [
+      0.3,
+      0,
+      0.8,
+      0.15
+    ],
+    "m3_emphasized_decelerate": [
+      0.05,
+      0.7,
+      0.1,
+      1
+    ],
+    "m3_legacy": [
+      0.4,
+      0,
+      0.2,
+      1
+    ],
+    "carbon_productive_standard": [
+      0.2,
+      0,
+      0.38,
+      0.9
+    ],
+    "carbon_productive_entrance": [
+      0,
+      0,
+      0.38,
+      0.9
+    ],
+    "carbon_productive_exit": [
+      0.2,
+      0,
+      1,
+      0.9
+    ],
+    "carbon_expressive_standard": [
+      0.4,
+      0.14,
+      0.3,
+      1
+    ],
+    "carbon_expressive_entrance": [
+      0,
+      0,
+      0.3,
+      1
+    ],
+    "carbon_expressive_exit": [
+      0.4,
+      0.14,
+      1,
+      1
+    ],
+    "fluent_decelerate_min": [
+      0.33,
+      0,
+      0.1,
+      1
+    ],
+    "fluent_decelerate_mid": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fluent_decelerate_max": [
+      0.1,
+      0.9,
+      0.2,
+      1
+    ],
+    "fluent_accelerate_min": [
+      0.8,
+      0,
+      0.78,
+      1
+    ],
+    "fluent_accelerate_mid": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "fluent_accelerate_max": [
+      0.9,
+      0.1,
+      1,
+      0.2
+    ],
+    "fluent_easy_ease": [
+      0.33,
+      0,
+      0.67,
+      1
+    ],
+    "fluent_easy_ease_max": [
+      0.8,
+      0,
+      0.2,
+      1
+    ],
+    "css_ease": [
+      0.25,
+      0.1,
+      0.25,
+      1
+    ],
+    "overshoot_soft": [
+      0.34,
+      1.36,
+      0.64,
+      1
+    ],
+    "overshoot_toggle": [
+      0.34,
+      1.35,
+      0.64,
+      1
+    ],
+    "overshoot_strong": [
+      0.34,
+      1.96,
+      0.64,
+      1
+    ],
+    "overshoot_spring_bounce": [
+      0.34,
+      3.85,
+      0.64,
+      1
+    ],
+    "lottie_bounce_settle": [
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    ],
+    "linear": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "spring": {
+    "m3_standard_spatial_default": {
+      "stiffness": 700,
+      "damping": 47.6,
+      "mass": 1,
+      "dampingRatio": 0.9,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_standard_spatial_fast": {
+      "stiffness": 1400,
+      "damping": 67.3,
+      "mass": 1,
+      "dampingRatio": 0.9,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_standard_spatial_slow": {
+      "stiffness": 300,
+      "damping": 31.2,
+      "mass": 1,
+      "dampingRatio": 0.9,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_expressive_spatial_default": {
+      "stiffness": 380,
+      "damping": 31.2,
+      "mass": 1,
+      "dampingRatio": 0.8,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_expressive_spatial_fast": {
+      "stiffness": 800,
+      "damping": 33.9,
+      "mass": 1,
+      "dampingRatio": 0.6,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_expressive_spatial_slow": {
+      "stiffness": 200,
+      "damping": 22.6,
+      "mass": 1,
+      "dampingRatio": 0.8,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_effects_default": {
+      "stiffness": 1600,
+      "damping": 80,
+      "mass": 1,
+      "dampingRatio": 1,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m); for opacity/color; never bounces"
+    },
+    "m3_effects_fast": {
+      "stiffness": 3800,
+      "damping": 123.3,
+      "mass": 1,
+      "dampingRatio": 1,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "m3_effects_slow": {
+      "stiffness": 800,
+      "damping": 56.6,
+      "mass": 1,
+      "dampingRatio": 1,
+      "_note": "web damping coefficient derived = 2*ratio*sqrt(k*m);"
+    },
+    "apple_smooth_ui": {
+      "stiffness": 322,
+      "damping": 35.9,
+      "mass": 1,
+      "dampingRatio": 1,
+      "response_s": 0.35,
+      "_note": "derived: k=(2pi/response)^2, c=2*zeta*sqrt(k); inputs (zeta 1.0, response 0.3-0.4) from emilkowalski/skills apple-design"
+    },
+    "apple_momentum": {
+      "stiffness": 322,
+      "damping": 28.7,
+      "mass": 1,
+      "dampingRatio": 0.8,
+      "response_s": 0.35,
+      "_note": "derived; zeta ~0.8 only when a flick/throw preceded it"
+    },
+    "emil_motion_duration_bounce": {
+      "duration_s": 0.5,
+      "bounce": 0.2,
+      "_note": "Motion/Apple-style duration+bounce API; keep bounce 0.1-0.3"
+    },
+    "emil_decorative_mouse": {
+      "stiffness": 100,
+      "damping": 10,
+      "mass": 1
+    },
+    "emil_gesture_release": {
+      "duration_s": 0.5,
+      "bounce": 0.2,
+      "_note": "seed with release velocity"
+    },
+    "lottie_standard": {
+      "stiffness": 300,
+      "damping": 20,
+      "mass": 1,
+      "_note": "cited by LottieFiles as 'Apple Spring'; attribution to Apple not verified"
+    },
+    "comeau_sandbox": {
+      "stiffness": 200,
+      "damping": 12,
+      "mass": 1.75,
+      "_note": "Josh Comeau interactive sandbox default (react-spring style tension/friction); illustration, not a recommendation"
+    }
+  },
+  "other": {
+    "scale": {
+      "press": 0.97,
+      "press_range": [
+        0.95,
+        0.98
+      ],
+      "enter_from": 0.95,
+      "modal_enter_from": 0.96,
+      "dropdown_enter_from": 0.97,
+      "tooltip_enter_from": 0.98,
+      "never_below": 0.9
+    },
+    "offset_px": {
+      "text_swap": 4,
+      "page_slide": 8,
+      "toast": 16,
+      "list_item_enter": 8,
+      "card_enter": 20,
+      "panel": 100
+    },
+    "blur_px": {
+      "mask_crossfade": 2,
+      "max_animated": 20
+    },
+    "gesture": {
+      "flick_velocity_px_per_ms": 0.11,
+      "drag_elastic": 0.2,
+      "min_hit_target_px": 44,
+      "dismiss_distance_fraction": [
+        0.4,
+        0.5
+      ]
+    },
+    "_source": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT); https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json)"
+  },
+  "sources": {
+    "duration": {
+      "micro": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) tooltip/micro-feedback 80-120ms; also https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --duration-micro 80ms",
+      "press": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) button press 100-160ms; https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) 120-180ms",
+      "hover_in": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) hover enter <100ms",
+      "hover_out": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) hover exit 150-200ms",
+      "tooltip_in": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --tt-in-dur 150ms; https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 125-200ms",
+      "tooltip_out": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --tt-out-dur 50ms",
+      "fast": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --duration-quick 150ms; https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0) moderate-01 150ms (default speed); https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) short3 150",
+      "base": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) durationNormal 200ms; https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) short4 200",
+      "dropdown_open": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --dropdown-open-dur 250ms; https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 150-250ms",
+      "dropdown_close": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --dropdown-close-dur 150ms",
+      "modal_open": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --modal-open-dur 250ms; https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 200-500ms",
+      "modal_close": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --modal-close-dur 150ms",
+      "toast_open": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --toast-open 350ms; https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) Sonner 400ms ease",
+      "toast_close": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --toast-close 250ms",
+      "panel_open": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --panel-open-dur 400ms",
+      "panel_close": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --panel-close-dur 350ms",
+      "drawer_ios": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) gestures skill: 500ms with (0.32,0.72,0,1)",
+      "drawer_small": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) gestures skill: floating drawer ~200ms",
+      "tabs_indicator": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --tabs-dur 250ms",
+      "accordion": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --acc-expand 250ms; https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) RECIPES accordion 200ms",
+      "toggle": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --toggle-dur 350ms; https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) 120-180ms (conflict: see ui-motion.md 2)",
+      "page_slide": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --page-slide-dur 250ms",
+      "icon_swap": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --icon-swap-dur 250ms",
+      "text_swap": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --text-swap-dur 150ms",
+      "crossfade": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) durationNormal 200ms",
+      "skeleton_reveal": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --reveal-dur 400ms",
+      "success_check": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) success-check 500ms",
+      "error_shake_segment": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --shake-dur-a 80ms / --shake-dur-b 60ms",
+      "hold_confirm": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) hold-to-delete 2s linear",
+      "release_snap": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) release 200ms ease-out",
+      "stagger_step_product": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 30-80ms; https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) 50-100ms standard (picked 50)",
+      "stagger_step_min": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 30ms",
+      "stagger_step_max": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) 80ms",
+      "stagger_total_product_max": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) choreograph: total under ~300ms; https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) total <500ms hard cap",
+      "stagger_step_marketing": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) choreograph: marketing 100-150ms steps",
+      "page_transition": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) page transition 400-600ms (midpoint ~450-500)",
+      "hero_reveal": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) dramatic reveal 600-1200ms",
+      "reduced_motion_fade": "tommy-default: short opacity-only crossfade; Emil uses 0.2s ease in the reduced-motion example",
+      "instant": "tommy-default: keyboard-initiated actions get 0 (Emil, Rauno)"
+    },
+    "easing": {
+      "emil_out": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) / gestures skill",
+      "emil_in_out": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) / gestures skill",
+      "emil_drawer": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) / gestures skill",
+      "emil_drawer_small": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) / gestures skill",
+      "smooth_out": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --ease-smooth-out",
+      "m3_standard": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "m3_standard_accelerate": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "m3_standard_decelerate": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "m3_emphasized_accelerate": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "m3_emphasized_decelerate": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "m3_legacy": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0) MotionTokens.kt",
+      "carbon_productive_standard": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "carbon_productive_entrance": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "carbon_productive_exit": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "carbon_expressive_standard": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "carbon_expressive_entrance": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "carbon_expressive_exit": "https://github.com/carbon-design-system/carbon/blob/main/packages/motion/tokens/motion.tokens.json (Apache-2.0)",
+      "fluent_decelerate_min": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_decelerate_mid": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_decelerate_max": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_accelerate_min": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_accelerate_mid": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_accelerate_max": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_easy_ease": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "fluent_easy_ease_max": "https://github.com/microsoft/fluentui/tree/master/packages/tokens/src/global (MIT) curves.ts",
+      "css_ease": "CSS spec keyword 'ease'; https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) mislabels it 'Apple HIG' (not verified as Apple's)",
+      "overshoot_soft": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --ease-bounce (badge pop)",
+      "overshoot_toggle": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --toggle-ease",
+      "overshoot_strong": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --like-pop-ease",
+      "overshoot_spring_bounce": "https://github.com/Jakubantalik/transitions.dev (agent/lib/recipe-specs.json) --ease-bounce-strong (hover-out snap-back only)",
+      "lottie_bounce_settle": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT) 'Bounce settle' (original author not verified)",
+      "linear": "CSS linear"
+    },
+    "spring": {
+      "m3_standard_spatial_default": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_standard_spatial_fast": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_standard_spatial_slow": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_expressive_spatial_default": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_expressive_spatial_fast": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_expressive_spatial_slow": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_effects_default": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_effects_fast": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "m3_effects_slow": "https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens (Apache-2.0)",
+      "apple_smooth_ui": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) apple-design skill (ratio/response); conversion by tommy",
+      "apple_momentum": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) apple-design skill",
+      "emil_motion_duration_bounce": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT)",
+      "emil_decorative_mouse": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT)",
+      "emil_gesture_release": "https://github.com/emilkowalski/skills (skills/emil-design-eng/SKILL.md, MIT) gestures skill",
+      "lottie_standard": "https://github.com/LottieFiles/motion-design-skill (skills/motion-design/reference/timing-easing-tables.md, MIT)",
+      "comeau_sandbox": "https://www.joshwcomeau.com/animation/a-friendly-introduction-to-spring-physics/"
+    }
+  }
+}

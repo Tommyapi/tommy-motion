@@ -1,0 +1,50 @@
+{
+  "name": "tommy-motion",
+  "version": "0.1.0",
+  "description": "Motion design distilled for coding agents: principles, numbers, recipes, spring-to-CSS tokens and a motion linter.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "bin": {
+    "tommy-motion": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "tokens",
+    "skills",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "build:tokens": "node bin/cli.js tokens --format css > tokens/tokens.css",
+    "lint:examples": "node bin/cli.js lint examples"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "motion",
+    "animation",
+    "motion-design",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "spring",
+    "css-linear",
+    "gsap",
+    "remotion",
+    "design-tokens"
+  ],
+  "author": "tommyapi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tommyapi/tommy-motion.git"
+  }
+}
