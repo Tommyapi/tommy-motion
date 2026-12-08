@@ -6,8 +6,9 @@
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./tokens.css": "./tokens/tokens.css",
-    "./tokens.json": "./tokens/tokens.json"
+    "./tokens.css": "./skills/tommy-motion/tokens/tokens.css",
+    "./tokens.json": "./skills/tommy-motion/tokens/tokens.json",
+    "./ui-kit.css": "./skills/tommy-motion/assets/ui-kit.css"
   },
   "bin": {
     "tommy-motion": "./bin/cli.js"
@@ -15,15 +16,14 @@
   "files": [
     "bin",
     "src",
-    "tokens",
     "skills",
     "LICENSE",
     "NOTICE.md"
   ],
   "scripts": {
     "test": "node --test test/",
-    "build:tokens": "node bin/cli.js tokens --format css > tokens/tokens.css",
-    "lint:examples": "node bin/cli.js lint examples"
+    "build:tokens": "node bin/cli.js tokens --format css > skills/tommy-motion/tokens/tokens.css",
+    "lint:examples": "node bin/cli.js lint examples skills/tommy-motion/assets"
   },
   "engines": {
     "node": ">=18"

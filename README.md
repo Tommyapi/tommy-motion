@@ -17,8 +17,8 @@ Agents write the same motion over and over: everything fades up with one easing 
 | `references/editing.md` | Editing motion: cut types, transitions, beat sync, speed ramps, punch-ins, talking-head pace, caption animation, sound effects. |
 | `references/recipes.md` | 71 recipe cards with frame counts, easing and short code. |
 | `references/review.md` | How to check motion: lint, frame stepping, Playwright sampling, contact sheets, side-by-side diffs. |
-| `tokens/` | Durations, easings and springs as JSON and CSS custom properties. Springs come pre-baked as CSS `linear()` curves. `reference.json` keeps every value with its source. |
-| `examples/` | A CSS-only UI kit (press, tooltip, popover, dialog, drawer, toast, tabs, accordion, list, switch, shake) with reduced-motion fallbacks, and a demo page. |
+| `skills/tommy-motion/tokens/` | Durations, easings and springs as JSON and CSS custom properties. Springs come pre-baked as CSS `linear()` curves. `reference.json` keeps every value with its source. |
+| `skills/tommy-motion/assets/ui-kit.css` | A CSS-only UI kit (press, tooltip, popover, dialog, drawer, toast, tabs, accordion, list, switch, shake) with reduced-motion fallbacks. `examples/index.html` is the demo page. |
 | `bin/cli.js` | `lint`, `spring`, `tokens`, `beats`, `readtime`. No dependencies. |
 
 ## Install the skill
@@ -83,7 +83,8 @@ transition: transform 360ms linear(0, 0.0077 1.25%, 0.0292 2.5%, ... , 1);
 ## Use the tokens
 
 ```html
-<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="skills/tommy-motion/tokens/tokens.css">
+<link rel="stylesheet" href="skills/tommy-motion/assets/ui-kit.css">
 ```
 
 ```css
@@ -143,7 +144,7 @@ Every reference file ends with a table of its sources: URL, license, date checke
 
 ```bash
 npm test                 # node --test, no dependencies
-npm run build:tokens     # regenerate tokens/tokens.css from tokens/tokens.json
+npm run build:tokens     # regenerate tokens.css from tokens.json
 npm run lint:examples
 ```
 

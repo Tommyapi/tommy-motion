@@ -6,7 +6,7 @@ import { springToLinear } from './spring.js';
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** Duration (ms), easing (cubic-bezier control points) and spring tokens. */
-export const tokens = JSON.parse(readFileSync(join(here, '..', 'tokens', 'tokens.json'), 'utf8'));
+export const tokens = JSON.parse(readFileSync(join(here, '..', 'skills', 'tommy-motion', 'tokens', 'tokens.json'), 'utf8'));
 
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 

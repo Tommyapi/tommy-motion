@@ -17,8 +17,8 @@
 - `references/editing.md`：剪辑动效。切法、转场、卡点、变速、推镜头、口播节奏、字幕动画、音效对位
 - `references/recipes.md`：71 张配方卡，带帧数、缓动和短代码
 - `references/review.md`：怎么验收动效：静态体检、逐帧看、Playwright 采样、联系表、和参考逐帧对比
-- `tokens/`：时长、缓动、弹簧，JSON 和 CSS 变量两种格式，弹簧已经烤成 CSS `linear()` 曲线
-- `examples/`：纯 CSS 界面动效包和演示页，每个效果都带减少动效的降级
+- `skills/tommy-motion/tokens/`：时长、缓动、弹簧，JSON 和 CSS 变量两种格式，弹簧已经烤成 CSS `linear()` 曲线
+- `skills/tommy-motion/assets/ui-kit.css`：纯 CSS 界面动效包（演示页在 `examples/index.html`），每个效果都带减少动效的降级
 - `bin/cli.js`：`lint`、`spring`、`tokens`、`beats`、`readtime` 五个命令，零依赖
 
 ## 装技能

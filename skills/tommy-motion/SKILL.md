@@ -19,7 +19,7 @@ Pick one row. Each row has its own reference file; read it before writing code.
 | Video editing motion | cuts, transitions, beat-synced edits, speed ramps, punch-ins, captions, talking-head pace | `references/editing.md` |
 | Checking any of the above | review a diff, a page, a rendered video | `references/review.md` |
 
-Tokens with sources: `tokens/tokens.json` (curated), `tokens/reference.json` (every value from Material 3, Carbon, Fluent, Emil Kowalski, transitions.dev, LottieFiles, with the URL).
+Also in this folder: `tokens/tokens.json` (curated tokens), `tokens/reference.json` (every value from Material 3, Carbon, Fluent, Emil Kowalski, transitions.dev, LottieFiles, with its URL), `tokens/tokens.css` (the same as CSS variables, springs baked into `linear()`), and `assets/ui-kit.css` (copy-paste CSS for press, tooltip, popover, dialog, drawer, toast, tabs, accordion, list, switch and shake, each with a reduced-motion fallback).
 
 ## Step 2: decide whether it should move at all
 
